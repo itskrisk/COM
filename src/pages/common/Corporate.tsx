@@ -29,7 +29,7 @@ const chapters = [
     {
         title: 'Software Engineering',
         subtitle: 'Foundational systems built from first principles.',
-        body: 'Beyond our delivery network, we design and ship web platforms, mobile applications, cloud infrastructure, and practical artificial intelligence. Our engineering is not tied to a single vertical—it is built to adapt wherever modern software can bring clarity and scale.',
+        body: 'Beyond our delivery network, we design and ship web platforms, mobile applications, cloud infrastructure, and practical artificial intelligence. Our engineering is not tied to a single vertical; it is built to adapt wherever modern software can bring clarity and scale.',
     },
     {
         title: 'Financial Infrastructure',
@@ -46,7 +46,7 @@ const chapters = [
 const commitments = [
     {
         label: 'Privacy & Data Protection',
-        text: 'We treat personal data as a responsibility, never an asset to exploit—architecting our systems around explicit consent, data minimization, and the Kenya Data Protection Act.',
+        text: 'We treat personal data as a responsibility, never an asset to exploit, architecting our systems around explicit consent, data minimization, and the Kenya Data Protection Act.',
     },
     {
         label: 'Security & Integrity',
@@ -68,7 +68,7 @@ export default function Corporate() {
                 path="/company/corporate"
             />
 
-            {/* ── BAND 1: GREEN (#00A082) — HERO ── */}
+            {/* BAND 1: GREEN (#00A082) - HERO */}
             <header className="relative bg-[#00A082] text-white pt-48 pb-40 lg:pt-60 lg:pb-52 px-6 min-h-[88vh] flex flex-col justify-center">
                 <div className="absolute inset-0 z-[5] opacity-[0.04] pointer-events-none bg-[url('https://grainy-gradients.vercel.app/noise.svg')] bg-repeat mix-blend-overlay" />
 
@@ -94,7 +94,7 @@ export default function Corporate() {
                 <BottomCurve fill="#D4AF37" />
             </header>
 
-            {/* ── BAND 2: GOLD (#D4AF37) — WHO WE ARE ── */}
+            {/* BAND 2: GOLD (#D4AF37) - WHO WE ARE */}
             <section className="relative bg-[#D4AF37] text-gray-900 py-36 lg:py-52 px-6">
                 <div className="absolute inset-0 z-[5] opacity-[0.04] pointer-events-none bg-[url('https://grainy-gradients.vercel.app/noise.svg')] bg-repeat mix-blend-multiply" />
 
@@ -121,7 +121,7 @@ export default function Corporate() {
                                 Proving our technology in Nairobi’s demanding urban delivery environment forced us to master real-time dispatch, mobile-first payments, and resilient cloud systems under real-world network and traffic conditions.
                             </p>
                             <p>
-                                Today, we operate both our commercial logistics network and an independent software organization—building dependable platforms, cloud infrastructure, and intelligent tools wherever modern technology is needed.
+                                Today, we operate both our commercial logistics network and an independent software organization, building dependable platforms, cloud infrastructure, and intelligent tools wherever modern technology is needed.
                             </p>
                         </div>
 
@@ -137,7 +137,7 @@ export default function Corporate() {
                 <BottomCurve fill="#00A082" />
             </section>
 
-            {/* ── BAND 3: GREEN (#00A082) — WHAT WE BUILD ── */}
+            {/* BAND 3: GREEN (#00A082) - WHAT WE DO */}
             <section className="relative bg-[#00A082] text-white py-36 lg:py-52 px-6">
                 <div className="absolute inset-0 z-[5] opacity-[0.04] pointer-events-none bg-[url('https://grainy-gradients.vercel.app/noise.svg')] bg-repeat mix-blend-overlay" />
 
@@ -187,7 +187,7 @@ export default function Corporate() {
                 <BottomCurve fill="#D4AF37" />
             </section>
 
-            {/* ── BAND 4: GOLD (#D4AF37) — VALUES, GOVERNANCE & DIRECTORY ── */}
+            {/* BAND 4: GOLD (#D4AF37) - VALUES, GOVERNANCE & DIRECTORY */}
             <section className="relative bg-[#D4AF37] text-gray-900 py-36 lg:py-52 px-6">
                 <div className="absolute inset-0 z-[5] opacity-[0.04] pointer-events-none bg-[url('https://grainy-gradients.vercel.app/noise.svg')] bg-repeat mix-blend-multiply" />
 

@@ -5899,3 +5899,6 @@ Centralized, legally robust, and server-verifiable Terms & Conditions acceptance
   - **Band 2 (`#D4AF37`)**: Expanded *Who We Are* narrative + clean inline entity facts (`Nairobi, Kenya`, `Incorporated 2026`, `CPR/2026/MUNCHEEZ`, `Privately Held`).
   - **Band 3 (`#00A082`)**: Four centered editorial chapters under *What We Build* (`Logistics`, `Software Engineering`, `Financial Infrastructure`, `Research & Ventures`) separated by minimal hairline dividers.
   - **Band 4 (`#D4AF37`)**: Three centered commitments (*Privacy & Data Protection*, *Security & Integrity*, *People & Community*) plus complete corporate sign-off and links (`Our Story`, `Team`, `Investors`, `Newsroom`, `Legal Profile`, `Careers`, `Contact`, `corporate@muncheez.com`).
+
+### Update (2026-12-09 — Remove Em Dashes):
+- Replaced all em dashes (`—`) in `src/pages/common/Corporate.tsx` with natural punctuation (semicolons, commas, and standard hyphens in comments).
