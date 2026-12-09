@@ -5914,3 +5914,26 @@ Centralized, legally robust, and server-verifiable Terms & Conditions acceptance
 1. **`foundersagreement.tex`**: Updated to the Founding Framework and Partnership Agreement (`MCH-2026-FOUNDING-AGREEMENT-V4`) with `Muncheez Technologies Limited`, Section 2.1 dual logistics + software solutions scope, Pro-Rata Dilution, 20% Round Dilution Cap, ROFR order (Other Founder First, Company Second) + Deferred Payout Buffer, Removal Without Cause, Dispute Resolution, IPAA Warranties, EEA Targeted Non-Compete, NDA Exclusions/Remedies, and 4-party Ratification Sign-Off.
 2. **`articleofassociation.tex` & `memorandumofassociation.tex`**: Replaced `Muncheez Technologies Inc.` / `INC.` with `Muncheez Technologies Limited` / `LIMITED`; fixed raw markdown `**Muncheez Technologies Inc.**` in `memorandumofassociation.tex`; aligned Articles 9, 12, and 13 with V4 (CTO lead builder/architect wording, ROFR order, and Company-only deferred settlement).
 3. **Operational & Marketing `.tex` Templates** (`employeecontract.tex`, `invitationletter.tex`, `merchantonboardingletter.tex`, `rideronboardingletter.tex`, `rsvpconfirmationemail.tex`, `nametagmuncheez.tex`, `stagevenuesignage.tex`, `posteventthankyou.tex`, `thankyoufollowup.tex`, `leavebehindsheetsample.tex`, `pressreleasesample.tex`): Replaced `Muncheez Technologies Inc.` with `Muncheez Technologies Limited` / `Muncheez Technologies Ltd.`, and updated `SOFTWARE MARKETPLACE & LOGISTICS INFRASTRUCTURE` scope labels to `LOGISTICS INFRASTRUCTURE & SOFTWARE SOLUTIONS` without altering any LaTeX layout, colors, or typography.
+
+
+---
+
+## Task: Fix "The City Voice" Section Alignment on Home Page
+- **Date**: 2026-12-09
+- **Goal**: Fix the layout alignment issue in `src/components/marketing/Testimonials.tsx` where the section content was pushed flush against the left edge of the viewport.
+
+### Root Cause & Fix
+- In Tailwind v4, `<div className="container">` does not apply `margin-inline: auto` or horizontal padding by default. `Testimonials.tsx` was missing `mx-auto` and `px-6 md:px-10 lg:px-20` on `.container`, causing the entire section to hug the left edge unlike `Services.tsx` and `HowItWorks.tsx`.
+- Added `mx-auto px-6 md:px-10 lg:px-20` to `.container`, scoped `sticky` to `lg:sticky lg:top-32`, tightened mobile/desktop gaps (`gap-14 lg:gap-28`), and improved text contrast on `#D4AF37` gold (`text-gray-900/75`, `text-gray-900/60`, `bg-gray-900/20`).
+
+
+---
+
+## Task: Improve Mobile Responsiveness & Unbox Icons in `Stats.tsx`
+- **Date**: 2026-12-09
+- **Goal**: Upgrade mobile layout and remove rounded icon container boxes in `src/components/marketing/Stats.tsx`.
+
+### Key Changes
+- Replaced the stretched vertical mobile stack (`gap-y-20`) with a balanced **2×2 mobile grid** (`grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-12`) with clean `border-t border-gray-900/15 pt-6` editorial dividers and `mx-auto px-6 md:px-10 lg:px-20` container alignment.
+- Scaled typography for mobile (`text-5xl sm:text-6xl md:text-7xl`) so metrics (`20 min`, `1k+`, `24/7`, `100%`) sit cleanly without awkward wrapping.
+- Removed the `rounded-2xl bg-black/5 border border-black/5` container boxes around the icons and upgraded the icons to `Timer`, `Sparkles`, `Activity`, and `ShieldCheck` (`strokeWidth={1.5}`).
