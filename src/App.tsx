@@ -28,6 +28,7 @@ import Suspended from "./pages/Suspended";
 
 // ── Public Corporate Pages ──────────────────────────────────────────────────
 import OurStory from "./pages/common/OurStory";
+import Corporate from "./pages/common/Corporate";
 import OurTeam from "./pages/common/OurTeam";
 import Careers from "./pages/common/Careers";
 import JobApplicationPage from "./pages/common/JobApplicationPage";
@@ -156,6 +157,7 @@ function AnimatedRoutes() {
                 <Route path="/suspended" element={<Suspended />} />
 
                 {/* ═══ 3. PUBLIC CORPORATE ═══ */}
+                <Route path="/company/corporate" element={<Corporate />} />
                 <Route path="/company/story" element={<OurStory />} />
                 <Route path="/company/team" element={<OurTeam />} />
                 <Route path="/company/careers" element={<Careers />} />
@@ -236,6 +238,7 @@ function AnimatedRoutes() {
 
                 {/* Corporate: was /our-story, /our-team, /careers, /newsroom, /investors */}
                 <Route path="/our-story" element={<LegacyRedirect to="/company/story" />} />
+                <Route path="/corporate" element={<LegacyRedirect to="/company/corporate" />} />
                 <Route path="/our-team" element={<LegacyRedirect to="/company/team" />} />
                 <Route path="/careers" element={<LegacyRedirect to="/company/careers" />} />
                 <Route path="/careers/apply" element={<LegacyRedirect to="/company/careers/apply" />} />

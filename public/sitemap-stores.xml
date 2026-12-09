@@ -1,25 +1,3 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <url>
-    <loc>https://muncheez.co.ke/stores/8fc89168-1f7d-4dd1-982d-1584e4ab342a</loc>
-    <lastmod>2026-10-19T08:56:59Z</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-    <image:image>
-      <image:loc>https://xvnvyrddhgmxqynypboa.supabase.co/storage/v1/object/public/documents/stores/8fc89168-1f7d-4dd1-982d-1584e4ab342a/1792400778495___Pure_Golden_Honey_Aesthetic____.jpg</image:loc>
-      <image:title>BEE HONEY</image:title>
-      <image:caption>BEE HONEY — Restaurant delivery in Nairobi</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://muncheez.co.ke/stores/5d91a3a1-5543-43df-a840-1b1c2ad17153</loc>
-    <lastmod>2026-10-26T17:15:04Z</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-    <image:image>
-      <image:loc>https://xvnvyrddhgmxqynypboa.supabase.co/storage/v1/object/public/documents/stores/5d91a3a1-5543-43df-a840-1b1c2ad17153/1793036470894_images__19_.jpg</image:loc>
-      <image:title>Mama Mboga</image:title>
-      <image:caption>Mama Mboga — Grocery delivery in Nairobi</image:caption>
-    </image:image>
-  </url>
 </urlset>

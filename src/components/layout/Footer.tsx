@@ -127,6 +127,7 @@ export default function Footer() {
                         </h4>
                         <ul className="space-y-3">
                             {[
+                                { name: 'Corporate', href: '/company/corporate' },
                                 { name: 'Our Story', href: '/company/story' },
                                 { name: 'The Team', href: '/company/team' },
                                 { name: 'Careers', href: '/company/careers' },

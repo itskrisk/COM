@@ -23,6 +23,12 @@
     </image:image>
   </url>
   <url>
+    <loc>https://muncheez.co.ke/company/corporate</loc>
+    <lastmod>2026-12-09T11:45:12Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://muncheez.co.ke/company/story</loc>
     <lastmod>2026-10-19T19:39:32Z</lastmod>
     <changefreq>monthly</changefreq>

@@ -41,6 +41,7 @@ export const INDEXABLE_EXCEPTIONS = [
 export const STATIC_PAGES = [
     { path: '/', source: 'src/pages/customer/Home.tsx', changefreq: 'daily', priority: '1.0', image: '/logos/urlimage.jpg' },
     { path: '/stores', source: 'src/pages/customer/StoreListing.tsx', changefreq: 'daily', priority: '0.9', image: '/logos/urlimage.jpg' },
+    { path: '/company/corporate', source: 'src/pages/common/Corporate.tsx', changefreq: 'monthly', priority: '0.8' },
     { path: '/company/story', source: 'src/pages/common/OurStory.tsx', changefreq: 'monthly', priority: '0.6' },
     { path: '/company/team', source: 'src/pages/common/OurTeam.tsx', changefreq: 'monthly', priority: '0.5' },
     { path: '/company/news', source: 'src/pages/common/Newsroom.tsx', changefreq: 'weekly', priority: '0.7' },

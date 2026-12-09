@@ -98,6 +98,7 @@ export default function Navbar() {
                             { name: 'SELECTION', href: '/#categories' },
                             { name: 'FEED', href: '/social' },
                             { name: 'OUR STORY', href: '/company/story' },
+                            { name: 'CORPORATE', href: '/company/corporate' },
                         ].map((item) => (
                             <a
                                 key={item.name}
@@ -165,6 +166,7 @@ export default function Navbar() {
                         </button>
                         <div className="flex flex-col gap-6 mt-6">
                             {[
+                                { name: 'Corporate', href: '/company/corporate' },
                                 { name: 'Our Story', href: '/company/story' },
                                 { name: 'The Team', href: '/company/team' },
                                 { name: 'Selection', href: '/#categories' },
