@@ -5902,3 +5902,15 @@ Centralized, legally robust, and server-verifiable Terms & Conditions acceptance
 
 ### Update (2026-12-09 — Remove Em Dashes):
 - Replaced all em dashes (`—`) in `src/pages/common/Corporate.tsx` with natural punctuation (semicolons, commas, and standard hyphens in comments).
+
+
+---
+
+## Task: Align LaTeX Documents in `COMEAROUND/latexdocuments/` with Founding Framework V4
+- **Date**: 2026-12-09
+- **Goal**: Update content across all `.tex` files in `COMEAROUND/latexdocuments/` using the Founding Framework (`MCH-2026-FOUNDING-AGREEMENT-V4`) as reference, replacing `Inc.` with `Limited` / `Ltd.` and aligning company scope and governance rules while preserving 100% of the existing LaTeX design.
+
+### Key Changes
+1. **`foundersagreement.tex`**: Updated to the Founding Framework and Partnership Agreement (`MCH-2026-FOUNDING-AGREEMENT-V4`) with `Muncheez Technologies Limited`, Section 2.1 dual logistics + software solutions scope, Pro-Rata Dilution, 20% Round Dilution Cap, ROFR order (Other Founder First, Company Second) + Deferred Payout Buffer, Removal Without Cause, Dispute Resolution, IPAA Warranties, EEA Targeted Non-Compete, NDA Exclusions/Remedies, and 4-party Ratification Sign-Off.
+2. **`articleofassociation.tex` & `memorandumofassociation.tex`**: Replaced `Muncheez Technologies Inc.` / `INC.` with `Muncheez Technologies Limited` / `LIMITED`; fixed raw markdown `**Muncheez Technologies Inc.**` in `memorandumofassociation.tex`; aligned Articles 9, 12, and 13 with V4 (CTO lead builder/architect wording, ROFR order, and Company-only deferred settlement).
+3. **Operational & Marketing `.tex` Templates** (`employeecontract.tex`, `invitationletter.tex`, `merchantonboardingletter.tex`, `rideronboardingletter.tex`, `rsvpconfirmationemail.tex`, `nametagmuncheez.tex`, `stagevenuesignage.tex`, `posteventthankyou.tex`, `thankyoufollowup.tex`, `leavebehindsheetsample.tex`, `pressreleasesample.tex`): Replaced `Muncheez Technologies Inc.` with `Muncheez Technologies Limited` / `Muncheez Technologies Ltd.`, and updated `SOFTWARE MARKETPLACE & LOGISTICS INFRASTRUCTURE` scope labels to `LOGISTICS INFRASTRUCTURE & SOFTWARE SOLUTIONS` without altering any LaTeX layout, colors, or typography.
