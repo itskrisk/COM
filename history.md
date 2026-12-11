@@ -5949,3 +5949,15 @@ Centralized, legally robust, and server-verifiable Terms & Conditions acceptance
 - **Contact Us (`/contact`)**: Switched background to Muncheez Green (`#00A082`) with matching `#00A082` `<select>` dropdown option backgrounds.
 - **FAQs (`/help/faq`)**: Kept Muncheez Blue (`#4A90E2`) background.
 - **Help Center (`/help`)**: Switched background to Muncheez Gold (`#D4AF37`) and updated `HelpLayout` typography, hairline dividers, and `#00A082` accents for crisp legibility on gold.
+
+
+---
+
+## Task: Circular "Our Offerings" Showcase with Orbital Hover Effect
+- **Date**: 2026-12-11
+- **Goal**: Redesign `src/components/marketing/Services.tsx` ("Our Offerings") so each offering features a circular (`rounded-full`) image with an interactive kinetic effect while keeping all text unboxed.
+
+### Key Changes
+- Replaced rectangular accordion panels with a 4-column circular editorial showcase on desktop/tablet (`md:grid-cols-2 lg:grid-cols-4`) and a circular snap-scroll carousel on mobile.
+- Styled each offering's photography inside a `rounded-full` disc with an outer dashed orbital halo ring that rotates, expands, and shifts to Muncheez Gold (`#D4AF37`) on hover, paired with smooth image zoom, subtle vertical lift, and spotlight dimming on sibling items.
+- Kept all copy (`category`, `title`, `description`, `Explore ->`) completely unboxed below the circular visuals.
