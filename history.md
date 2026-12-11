@@ -5937,3 +5937,15 @@ Centralized, legally robust, and server-verifiable Terms & Conditions acceptance
 - Replaced the stretched vertical mobile stack (`gap-y-20`) with a balanced **2×2 mobile grid** (`grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-12`) with clean `border-t border-gray-900/15 pt-6` editorial dividers and `mx-auto px-6 md:px-10 lg:px-20` container alignment.
 - Scaled typography for mobile (`text-5xl sm:text-6xl md:text-7xl`) so metrics (`20 min`, `1k+`, `24/7`, `100%`) sit cleanly without awkward wrapping.
 - Removed the `rounded-2xl bg-black/5 border border-black/5` container boxes around the icons and upgraded the icons to `Timer`, `Sparkles`, `Activity`, and `ShieldCheck` (`strokeWidth={1.5}`).
+
+
+---
+
+## Task: Support Pages Color Experiment (Contact Us, FAQs, Help Center)
+- **Date**: 2026-12-11
+- **Goal**: Apply Muncheez's three brand background colors across the Support & Apps pages in `src/pages/common/LegalPage.tsx` for local visual experimentation.
+
+### Key Changes
+- **Contact Us (`/contact`)**: Switched background to Muncheez Green (`#00A082`) with matching `#00A082` `<select>` dropdown option backgrounds.
+- **FAQs (`/help/faq`)**: Kept Muncheez Blue (`#4A90E2`) background.
+- **Help Center (`/help`)**: Switched background to Muncheez Gold (`#D4AF37`) and updated `HelpLayout` typography, hairline dividers, and `#00A082` accents for crisp legibility on gold.

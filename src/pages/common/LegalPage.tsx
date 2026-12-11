@@ -361,11 +361,11 @@ function ContactLayout({ page }: { page: PageData }) {
                                 onChange={(e) => setFormData({ ...formData, category: e.target.value })}
                                 className="w-full bg-transparent text-lg text-white focus:outline-none cursor-pointer"
                             >
-                                <option value="General Inquiry" className="bg-[#4A90E2]">General Inquiry</option>
-                                <option value="Active Order Support" className="bg-[#4A90E2]">Active Order Support</option>
-                                <option value="Merchant Partnership" className="bg-[#4A90E2]">Merchant Partnership</option>
-                                <option value="Rider Fleet Application" className="bg-[#4A90E2]">Rider Fleet Application</option>
-                                <option value="Feedback & Suggestions" className="bg-[#4A90E2]">Feedback & Suggestions</option>
+                                <option value="General Inquiry" className="bg-[#00A082]">General Inquiry</option>
+                                <option value="Active Order Support" className="bg-[#00A082]">Active Order Support</option>
+                                <option value="Merchant Partnership" className="bg-[#00A082]">Merchant Partnership</option>
+                                <option value="Rider Fleet Application" className="bg-[#00A082]">Rider Fleet Application</option>
+                                <option value="Feedback & Suggestions" className="bg-[#00A082]">Feedback & Suggestions</option>
                             </select>
                         </div>
 
@@ -494,16 +494,16 @@ function FAQLayout({ page }: { page: PageData }) {
     );
 }
 
-// --- LAYOUT 4: HELP CENTER (UNBOXED EDITORIAL) ---
+// --- LAYOUT 4: HELP CENTER (UNBOXED EDITORIAL ON GOLD) ---
 function HelpLayout({ page }: { page: PageData }) {
     const navigate = useNavigate();
 
     return (
-        <div className="max-w-5xl mx-auto px-6 md:px-8 pt-32 pb-32">
+        <div className="max-w-5xl mx-auto px-6 md:px-8 pt-32 pb-32 text-gray-900">
             <div className="mb-12">
                 <button
                     onClick={() => navigate(-1)}
-                    className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.4em] text-white/70 hover:text-white transition-all group cursor-pointer"
+                    className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.4em] text-gray-900/70 hover:text-gray-900 transition-all group cursor-pointer"
                 >
                     <ArrowLeft size={14} className="group-hover:-translate-x-1 transition-transform" />
                     Back
@@ -511,46 +511,46 @@ function HelpLayout({ page }: { page: PageData }) {
             </div>
 
             <div className="text-center max-w-3xl mx-auto mb-16">
-                <span className="text-[10px] font-bold text-[#D4AF37] uppercase tracking-[0.4em] mb-4 block">
+                <span className="text-[10px] font-bold text-[#00A082] uppercase tracking-[0.4em] mb-4 block">
                     {page.subtitle}
                 </span>
-                <h1 className="text-6xl sm:text-7xl font-heading font-light tracking-tighter text-white mb-6 leading-none">
-                    {page.title}<span className="text-[#D4AF37]">.</span>
+                <h1 className="text-6xl sm:text-7xl font-heading font-light tracking-tighter text-gray-900 mb-6 leading-none">
+                    {page.title}<span className="text-[#00A082]">.</span>
                 </h1>
-                <p className="text-base text-white/90 font-light">{page.content}</p>
+                <p className="text-base text-gray-900/80 font-light">{page.content}</p>
             </div>
 
             {/* Quick Action Grid — Unboxed Dividers */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-20 border-t border-b border-white/20 py-12 text-left">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-20 border-t border-b border-gray-900/20 py-12 text-left">
                 <Link to="/stores" className="group">
-                    <span className="text-[10px] font-mono uppercase tracking-widest text-[#D4AF37] block mb-2">01 / Telemetry</span>
-                    <h3 className="text-2xl font-heading font-light text-white mb-2 group-hover:text-[#D4AF37] transition-colors">Track Active Order &rarr;</h3>
-                    <p className="text-xs text-white/70 font-light leading-relaxed">View real-time GPS telemetry and driver status for your current order.</p>
+                    <span className="text-[10px] font-mono uppercase tracking-widest text-[#00A082] font-bold block mb-2">01 / Telemetry</span>
+                    <h3 className="text-2xl font-heading font-light text-gray-900 mb-2 group-hover:text-[#00A082] transition-colors">Track Active Order &rarr;</h3>
+                    <p className="text-xs text-gray-900/70 font-light leading-relaxed">View real-time GPS telemetry and driver status for your current order.</p>
                 </Link>
 
-                <Link to="/legal/contact-us" className="group">
-                    <span className="text-[10px] font-mono uppercase tracking-widest text-[#D4AF37] block mb-2">02 / Issues</span>
-                    <h3 className="text-2xl font-heading font-light text-white mb-2 group-hover:text-[#D4AF37] transition-colors">Report Order Issue &rarr;</h3>
-                    <p className="text-xs text-white/70 font-light leading-relaxed">Food missing or unsatisfactory? Submit a quick report for instant review.</p>
+                <Link to="/contact" className="group">
+                    <span className="text-[10px] font-mono uppercase tracking-widest text-[#00A082] font-bold block mb-2">02 / Issues</span>
+                    <h3 className="text-2xl font-heading font-light text-gray-900 mb-2 group-hover:text-[#00A082] transition-colors">Report Order Issue &rarr;</h3>
+                    <p className="text-xs text-gray-900/70 font-light leading-relaxed">Food missing or unsatisfactory? Submit a quick report for instant review.</p>
                 </Link>
 
                 <Link to="/help/faq" className="group">
-                    <span className="text-[10px] font-mono uppercase tracking-widest text-[#D4AF37] block mb-2">03 / Answers</span>
-                    <h3 className="text-2xl font-heading font-light text-white mb-2 group-hover:text-[#D4AF37] transition-colors">Browse FAQ Library &rarr;</h3>
-                    <p className="text-xs text-white/70 font-light leading-relaxed">Instant answers regarding M-Pesa, delivery boundaries, and refund policies.</p>
+                    <span className="text-[10px] font-mono uppercase tracking-widest text-[#00A082] font-bold block mb-2">03 / Answers</span>
+                    <h3 className="text-2xl font-heading font-light text-gray-900 mb-2 group-hover:text-[#00A082] transition-colors">Browse FAQ Library &rarr;</h3>
+                    <p className="text-xs text-gray-900/70 font-light leading-relaxed">Instant answers regarding M-Pesa, delivery boundaries, and refund policies.</p>
                 </Link>
             </div>
 
             {/* Structured Help Topics */}
             <div className="space-y-8 text-left">
-                <h2 className="text-3xl font-heading font-light text-white mb-6">Core Support Topics<span className="text-[#D4AF37]">.</span></h2>
+                <h2 className="text-3xl font-heading font-light text-gray-900 mb-6">Core Support Topics<span className="text-[#00A082]">.</span></h2>
                 {page.sections?.map((sec, i) => (
-                    <div key={i} className="border-t border-white/20 pt-6">
-                        <h3 className="text-xl font-heading font-light text-white mb-2">{sec.title}</h3>
-                        <p className="text-base text-white/90 font-light leading-relaxed">{sec.body}</p>
+                    <div key={i} className="border-t border-gray-900/20 pt-6">
+                        <h3 className="text-xl font-heading font-light text-gray-900 mb-2">{sec.title}</h3>
+                        <p className="text-base text-gray-900/80 font-light leading-relaxed">{sec.body}</p>
                     </div>
                 ))}
-                <div className="border-t border-white/20" />
+                <div className="border-t border-gray-900/20" />
             </div>
         </div>
     );
@@ -608,15 +608,22 @@ export default function LegalPage({ forceType }: { forceType?: string } = {}) {
         );
     }
 
+    const bgThemeClass =
+        pageKey === 'contact-us'
+            ? 'bg-[#00A082] text-white'
+            : pageKey === 'help-center'
+                ? 'bg-[#D4AF37] text-gray-900'
+                : 'bg-[#4A90E2] text-white';
+
     return (
-        <div className="min-h-screen bg-[#4A90E2] text-white relative selection:bg-white selection:text-black">
+        <div className={`min-h-screen relative selection:bg-white selection:text-black ${bgThemeClass}`}>
             <Navbar />
             <PageSEO title={page.title} description={page.content} path={canonicalPath} />
 
             {/* Subtle background noise overlay */}
             <div className="absolute inset-0 z-[1] opacity-[0.05] pointer-events-none bg-[url('https://grainy-gradients.vercel.app/noise.svg')] bg-repeat fixed" />
 
-            <div className="relative z-10 text-white">
+            <div className="relative z-10">
                 {page.type === 'legal' && <LegalLayout page={page} docKey={pageKey} />}
                 {page.type === 'contact' && <ContactLayout page={page} />}
                 {page.type === 'faq' && <FAQLayout page={page} />}
