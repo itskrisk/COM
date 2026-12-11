@@ -5961,3 +5961,46 @@ Centralized, legally robust, and server-verifiable Terms & Conditions acceptance
 - Replaced rectangular accordion panels with a 4-column circular editorial showcase on desktop/tablet (`md:grid-cols-2 lg:grid-cols-4`) and a circular snap-scroll carousel on mobile.
 - Styled each offering's photography inside a `rounded-full` disc with an outer dashed orbital halo ring that rotates, expands, and shifts to Muncheez Gold (`#D4AF37`) on hover, paired with smooth image zoom, subtle vertical lift, and spotlight dimming on sibling items.
 - Kept all copy (`category`, `title`, `description`, `Explore ->`) completely unboxed below the circular visuals.
+
+
+---
+
+## Task: Hero Section Experiment — Circular Food Constellation on Muncheez Green + Curve Transition
+- **Date**: 2026-12-11
+- **Goal**: Local experiment replacing the full-bleed dark hero wallpaper in `src/components/marketing/Hero.tsx` with a Muncheez Green (`#00A082`) canvas, SVG curve transition into `Services` (`#4A90E2`), exact original Hero copy, and a floating circular constellation of local food photography.
+
+### Key Changes
+- Kept exact Hero copy (`Muncheez`, `Everything you crave, delivered.`, `Enter delivery address...` / `Locate ->`, `Explore All Stores ->`) with zero extra text or boxes.
+- Added `#00A082` Green hero background with subtle grain overlay and `BottomCurve fill="#4A90E2"` flowing directly into `Services.tsx`.
+- Built an orbital circular food constellation on desktop (`THEKITCHEN.jpg`, `streetkings.jpg`, `kulafiti.jpg`, `bakesandblooms.jpg`, `themarket.jpg`) with gentle Framer Motion float and rotating dashed orbital ring, plus a compact 4-disc row on mobile/tablet.
+
+### Update (2026-12-11 — Responsive Orbiting & Auto-Cycling Hero Display):
+- Upgraded the circular food constellation in `src/components/marketing/Hero.tsx` to be fully responsive across mobile (`280px`), tablet (`350px`), and desktop (`440px–500px`) viewports.
+- Added smooth 360° orbital rotation for the satellite food discs (with counter-rotation so each dish stays upright), a counter-rotating `#D4AF37` gold arc, and an auto-cycling `AnimatePresence` center spotlight display (plus click-to-preview on any satellite disc).
+
+### Update (2026-12-11 — Silky Overlapping Crossfade & Fluid Orbital Scaling):
+- Replaced `AnimatePresence mode="wait"` with overlapping `absolute inset-0` crossfades (`1.05s` cubic-bezier) so the center dish transitions seamlessly without flashing green between frames.
+- Kept the 4 satellite food discs fixed in their orbit (highlighting the currently spotlit dish with a `#D4AF37` gold ring) so satellites never pop/jump during transitions.
+- Switched the orbital constellation and discs to fluid proportional sizing (`w-[min(74vw,290px)] sm:w-[340px] md:w-[380px] lg:w-[440px] xl:w-[500px]`, `56%` center, `23%` satellites) for smooth scaling across every mobile, tablet, and desktop screen.
+
+### Update (2026-12-11 — Mobile Visual Hierarchy Ordering):
+- Reordered mobile grid blocks in `src/components/marketing/Hero.tsx` using responsive CSS Grid `order-*` classes:
+  - Mobile (`< lg`): Headline (`order-1`) -> Rotating Orbital Food Display (`order-2`) -> Location Bar & `Explore All Stores` (`order-3`).
+  - Desktop (`lg+`): Headline + Location Bar & CTA stacked on the left (`lg:col-start-1`), Orbital Food Display spanning the right (`lg:col-start-7 lg:row-span-2`).
+
+### Update (2026-12-11 — Static Irregular 5-Circle Display with Spring Pop-Up Hover):
+- Removed rotating orbital rings and auto-cycling state from `src/components/marketing/Hero.tsx`.
+- Replaced with a static, asymmetric cluster of 5 differently sized circular food discs (`44%`, `34%`, `30%`, `26%`, `24%`) inside the responsive `aspect-square` stage.
+- Added spring-physics pop-up hover (`scale: 1.12`, `y: -8`, `zIndex: 40`, `#D4AF37` gold ring) and tap/click navigation to `/stores?v=market`.
+
+### Update (2026-12-11 — Staggered Ambient Breathing Animation):
+- Added an organic, staggered ambient breathing effect (`scale: [1, 1.038, 1]`, `y: [0, -4, 0]` across 4.6s–6.2s cycles) to all 5 irregular food circles in `src/components/marketing/Hero.tsx` so they feel alive on both desktop and mobile without requiring hover, while keeping the spring pop-up on hover.
+
+### Update (2026-12-11 — Revert `Services.tsx` to Interactive Accordion):
+- Reverted `src/components/marketing/Services.tsx` back to its previous interactive accordion layout (`02c1f76~1`) so it contrasts cleanly with the new 5-circle breathing Hero display in `src/components/marketing/Hero.tsx`.
+
+### Update (2026-12-11 — Cursor Parallax Depth Replacing Breathing):
+- Replaced the continuous breathing animation in `src/components/marketing/Hero.tsx` with Option 3: smooth spring-damped **cursor parallax depth** (`useMotionValue` + `useSpring` + `useTransform` per layer depth) and crisp staggered entrance (`opacity: 0 -> 1`, `scale: 0.9 -> 1`), keeping the hover pop-up effect.
+
+### Update (2026-12-11 — Option 2: Locked Frames with Internal Ken Burns Drift):
+- Updated `src/components/marketing/Hero.tsx` to Option 2: the 5 irregular circular frames remain completely still on the page while the food photography inside each disc glides gently (`scale: [1.06, 1.14, 1.06]` + slow `x`/`y` pan over 10s–14s cycles), preserving the hover pop-up effect.
