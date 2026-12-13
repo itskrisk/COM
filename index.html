@@ -19,8 +19,13 @@
     <meta name="application-name" content="Muncheez" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Muncheez" />
+    <style>
+      @media (display-mode: standalone) {
+        html, body { background-color: #ffffff; }
+      }
+    </style>
 
     <!-- Favicons & Touch Icons -->
     <link rel="manifest" href="/site.webmanifest" />

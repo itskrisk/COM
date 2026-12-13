@@ -6061,3 +6061,7 @@ Centralized, legally robust, and server-verifiable Terms & Conditions acceptance
 ### Update (2026-12-13 — PWA-Only Launch Welcome Screen):
 - Created `src/components/pwa/PWAWelcomeScreen.tsx` and mounted it inside `src/components/pwa/CustomerPWAShell.tsx`.
 - Plays once per standalone PWA launch (`sessionStorage`): drops `M u n c h e e z .` wide-spaced onto a flat `#000000` canvas, smoothly squeezes the letters together into the tight `Muncheez.` wordmark with the `#4A90E2` blue dot, and fades cleanly into the storefront.
+
+### Update (2026-12-13 — White PWA Welcome Screen & White Launch Canvas):
+- Updated `src/components/pwa/PWAWelcomeScreen.tsx` to render on a pure `#FFFFFF` white background with `#000000` black `Muncheez` text and `#4A90E2` blue dot.
+- Updated `public/site.webmanifest` (`background_color` & `theme_color` set to `#ffffff`) and `index.html` (`apple-mobile-web-app-status-bar-style: default` + `@media (display-mode: standalone)` white canvas) to eliminate dark flash before React mounts.
