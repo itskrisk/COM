@@ -152,16 +152,16 @@ export default function CorporateInfo() {
                     </div>
                     <div className="pt-12 flex flex-col sm:flex-row gap-4">
                         <a
-                            href="mailto:corporate@muncheez.com"
+                            href="mailto:company@muncheez.co.ke"
                             className="inline-flex items-center gap-2 text-[10px] font-mono uppercase tracking-widest text-gray-900 border-b border-gray-900/30 pb-1 hover:text-[#4A90E2] hover:border-[#4A90E2] transition-colors group w-fit"
                         >
-                            <MapPin size={12} /> corporate@muncheez.com <ArrowRight size={12} className="group-hover:translate-x-1 transition-transform" />
+                            <MapPin size={12} /> company@muncheez.co.ke <ArrowRight size={12} className="group-hover:translate-x-1 transition-transform" />
                         </a>
                         <a
-                            href="mailto:investors@muncheez.com"
+                            href="mailto:info@muncheez.co.ke"
                             className="inline-flex items-center gap-2 text-[10px] font-mono uppercase tracking-widest text-gray-900 border-b border-gray-900/30 pb-1 hover:text-[#4A90E2] hover:border-[#4A90E2] transition-colors group w-fit"
                         >
-                            <Mail size={12} /> investors@muncheez.com <ArrowRight size={12} className="group-hover:translate-x-1 transition-transform" />
+                            <Mail size={12} /> info@muncheez.co.ke <ArrowRight size={12} className="group-hover:translate-x-1 transition-transform" />
                         </a>
                     </div>
                 </div>

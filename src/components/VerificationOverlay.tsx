@@ -134,13 +134,13 @@ export default function VerificationOverlay({
                     {/* Contact Info */}
                     <div className="bg-gray-50 rounded-2xl p-5 mb-6 text-left space-y-2">
                         <p className="text-xs font-black text-gray-400 uppercase tracking-widest mb-3">Need Help?</p>
-                        <a href="mailto:partners@muncheez.co.ke" className="flex items-center gap-3 text-sm font-medium text-gray-600 hover:text-black transition-colors">
+                        <a href="mailto:contact@muncheez.co.ke" className="flex items-center gap-3 text-sm font-medium text-gray-600 hover:text-black transition-colors">
                             <Mail size={15} className="text-gray-400" />
-                            partners@muncheez.co.ke
+                            contact@muncheez.co.ke
                         </a>
-                        <a href="tel:+254700000000" className="flex items-center gap-3 text-sm font-medium text-gray-600 hover:text-black transition-colors">
+                        <a href="tel:+254186122424" className="flex items-center gap-3 text-sm font-medium text-gray-600 hover:text-black transition-colors">
                             <Phone size={15} className="text-gray-400" />
-                            +254 700 000 000
+                            +254 186 122 424
                         </a>
                     </div>
 

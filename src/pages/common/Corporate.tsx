@@ -251,8 +251,8 @@ export default function Corporate() {
                                 <Link to="/contact" className="hover:text-gray-900 border-b border-transparent hover:border-gray-900 pb-0.5 transition-colors">
                                     Contact
                                 </Link>
-                                <a href="mailto:corporate@muncheez.com" className="hover:text-gray-900 border-b border-transparent hover:border-gray-900 pb-0.5 transition-colors">
-                                    corporate@muncheez.com
+                                <a href="mailto:company@muncheez.co.ke" className="hover:text-gray-900 border-b border-transparent hover:border-gray-900 pb-0.5 transition-colors">
+                                    company@muncheez.co.ke
                                 </a>
                             </div>
                         </div>

@@ -543,7 +543,7 @@ export default function CourierDashboard() {
                                 </button>
                             )}
                             <a
-                                href="https://wa.me/254700000000"
+                                href="https://wa.me/254186122424"
                                 target="_blank"
                                 rel="noreferrer"
                                 className="w-full sm:w-auto px-6 py-3.5 border border-neutral-300 hover:border-black text-xs font-mono uppercase tracking-widest text-black transition-colors text-center"
@@ -991,7 +991,7 @@ export default function CourierDashboard() {
                                 </div>
                                 <div className="py-3 flex justify-between items-center">
                                     <span className="text-black">Muncheez Fleet Operations Dispatch Desk</span>
-                                    <a href="tel:+254700123456" className="text-black underline font-bold">+254 700 123 456</a>
+                                    <a href="tel:+254186122424" className="text-black underline font-bold">+254 186 122 424</a>
                                 </div>
                                 <div className="py-3 flex justify-between items-center">
                                     <span className="text-black">St. John Ambulance Service</span>

@@ -6004,3 +6004,32 @@ Centralized, legally robust, and server-verifiable Terms & Conditions acceptance
 
 ### Update (2026-12-11 — Option 2: Locked Frames with Internal Ken Burns Drift):
 - Updated `src/components/marketing/Hero.tsx` to Option 2: the 5 irregular circular frames remain completely still on the page while the food photography inside each disc glides gently (`scale: [1.06, 1.14, 1.06]` + slow `x`/`y` pan over 10s–14s cycles), preserving the hover pop-up effect.
+
+
+---
+
+## Task: Update Company Phone Number to `+254 186 122 424` (`0186122424`)
+- **Date**: 2026-12-13
+- **Goal**: Replace placeholder Muncheez company phone numbers (`+254 700 000 000`, `wa.me/254700000000`, `+254 700 123 456`) across the web app, `llms.txt`, and LaTeX documents with the official Kenyan number `+254 186 122 424` (`0186122424`).
+
+### Key Changes
+- Updated Support Hotline, WhatsApp links, Fleet Operations Dispatch Desk, and Verification contact across:
+  - `src/pages/common/LegalPage.tsx`
+  - `src/components/VerificationOverlay.tsx`
+  - `src/pages/customer/OrderStatus.tsx`
+  - `src/pages/courier/Dashboard.tsx` & `src/pages/courier/Onboarding.tsx`
+  - `src/pages/merchant/Dashboard.tsx` & `src/pages/merchant/Onboarding.tsx`
+  - `public/llms.txt`
+  - `COMEAROUND/latexdocuments/merchantonboardingletter.tex`, `posteventthankyou.tex`, `rideronboardingletter.tex`
+
+
+---
+
+## Task: Standardize Company Emails to `info@`, `contact@`, and `company@muncheez.co.ke`
+- **Date**: 2026-12-13
+- **Goal**: Replace all legacy `@muncheez.com` and unconfigured alias addresses across the web app and LaTeX documents with the three active Cloudflare-routed `@muncheez.co.ke` addresses (`info@muncheez.co.ke`, `contact@muncheez.co.ke`, `company@muncheez.co.ke`).
+
+### Key Mapping
+- `company@muncheez.co.ke`: Corporate, Investor Relations, Legal/DPO (`Corporate.tsx`, `CorporateInfo.tsx`, `InvestorRelations.tsx`, `LegalPage.tsx`, `Newsroom.tsx`, `investorpitchdeck.tex`).
+- `contact@muncheez.co.ke`: Support, Concierge, Merchant & Rider Onboarding/Approvals (`LegalPage.tsx`, `VerificationOverlay.tsx`, `PendingApproval.tsx`, `Rejected.tsx`, `Suspended.tsx`, `Newsroom.tsx`, `leavebehindsheetsample.tex`, `merchantonboardingletter.tex`, `rideronboardingletter.tex`).
+- `info@muncheez.co.ke`: Press, Media Kit, General Info & Events (`Footer.tsx`, `CorporateInfo.tsx`, `MediaKit.tsx`, `Newsroom.tsx`, `PressReleases.tsx`, `posteventthankyou.tex`, `pressreleasesample.tex`, `rsvpconfirmationemail.tex`).

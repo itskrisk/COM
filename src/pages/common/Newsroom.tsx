@@ -73,17 +73,17 @@ const pressContacts = [
     {
         role: 'Press & Media',
         desc: 'Editorial requests, interview coordination, and media partnerships.',
-        email: 'press@muncheez.com'
+        email: 'info@muncheez.co.ke'
     },
     {
         role: 'Investor Relations',
         desc: 'Funding enquiries, investor decks, financial information.',
-        email: 'investors@muncheez.com'
+        email: 'company@muncheez.co.ke'
     },
     {
         role: 'Corporate Partnerships',
         desc: 'Enterprise partnerships, B2B integration, strategic alliances.',
-        email: 'corporate@muncheez.com'
+        email: 'contact@muncheez.co.ke'
     }
 ];
 
@@ -129,12 +129,12 @@ export default function Newsroom() {
                             </p>
                             <div className="border-t border-white/20 pt-6">
                                 <a
-                                    href="mailto:press@muncheez.com"
+                                    href="mailto:info@muncheez.co.ke"
                                     className="inline-flex items-center gap-3 text-white hover:text-white/70 transition-colors group"
                                 >
                                     <Mail size={14} className="shrink-0" />
                                     <span className="text-xs font-mono uppercase tracking-widest border-b border-white/30 pb-0.5 group-hover:border-white/0 transition-colors">
-                                        press@muncheez.com
+                                        info@muncheez.co.ke
                                     </span>
                                 </a>
                             </div>

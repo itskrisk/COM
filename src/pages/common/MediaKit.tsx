@@ -152,10 +152,10 @@ export default function MediaKit() {
                             Need a custom asset, embargoed materials, or interview coordination? The communications team handles all media requests.
                         </p>
                         <a
-                            href="mailto:press@muncheez.com"
+                            href="mailto:info@muncheez.co.ke"
                             className="inline-flex items-center gap-2 text-[10px] font-mono uppercase tracking-widest text-gray-900 border-b border-gray-900/30 pb-1 hover:border-gray-900/70 transition-colors group"
                         >
-                            press@muncheez.com <ArrowRight size={12} className="group-hover:translate-x-1 transition-transform" />
+                            info@muncheez.co.ke <ArrowRight size={12} className="group-hover:translate-x-1 transition-transform" />
                         </a>
                     </div>
                 </section>

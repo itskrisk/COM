@@ -36,7 +36,7 @@ export default function Suspended() {
                             <span>Back to Home</span>
                         </Link>
                         <a
-                            href="mailto:support@muncheez.co.ke"
+                            href="mailto:contact@muncheez.co.ke"
                             className="inline-flex items-center justify-between gap-3 px-8 py-4 text-xs font-mono uppercase tracking-widest text-gray-700 border border-gray-200 hover:border-black transition-colors"
                         >
                             <span>Contact Support</span>

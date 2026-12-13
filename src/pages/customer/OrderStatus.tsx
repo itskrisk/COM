@@ -457,7 +457,7 @@ export default function OrderStatus() {
                         Browse Other Stores
                     </button>
                     <a
-                        href="https://wa.me/254700000000"
+                        href="https://wa.me/254186122424"
                         target="_blank"
                         rel="noreferrer"
                         className="w-full sm:w-auto px-6 py-3.5 bg-black hover:bg-neutral-800 text-white text-xs font-mono uppercase tracking-widest text-center transition-colors min-h-[44px] flex items-center justify-center"

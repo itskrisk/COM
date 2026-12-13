@@ -157,7 +157,7 @@ export default function Footer() {
                                 { name: 'Newsroom', href: '/company/news' },
                                 { name: 'Press Releases', href: '/company/news/press-releases' },
                                 { name: 'Brand & Media Kit', href: '/company/news/media-kit' },
-                                { name: 'press@muncheez.com', href: 'mailto:press@muncheez.com', external: true },
+                                { name: 'info@muncheez.co.ke', href: 'mailto:info@muncheez.co.ke', external: true },
                                 { name: 'Investor Relations', href: '/company/investors' },
                                 { name: 'Corporate Info', href: '/company/news/corporate' },
                             ].map((item) => (

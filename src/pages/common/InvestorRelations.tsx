@@ -134,11 +134,11 @@ export default function InvestorRelations() {
                                     </div>
                                     <div className="flex items-center sm:justify-end">
                                         <a
-                                            href="mailto:investors@muncheez.com"
+                                            href="mailto:company@muncheez.co.ke"
                                             className="inline-flex items-center gap-2 text-xs font-mono text-white hover:text-white/70 transition-colors border-b border-white/30 hover:border-white/0 pb-0.5"
                                         >
                                             <Mail size={12} />
-                                            investors@muncheez.com
+                                            company@muncheez.co.ke
                                         </a>
                                     </div>
                                 </div>
@@ -148,7 +148,7 @@ export default function InvestorRelations() {
                                     Response time · Within 48 business hours · Nairobi, Kenya (EAT, UTC+3)
                                 </p>
                                 <a
-                                    href="mailto:investors@muncheez.com?subject=Investor%20Deck%20Request"
+                                    href="mailto:company@muncheez.co.ke?subject=Investor%20Deck%20Request"
                                     className="inline-flex items-center gap-2 text-[10px] font-mono font-bold uppercase tracking-widest text-white border-b-2 border-white pb-1 hover:text-[#D4AF37] hover:border-[#D4AF37] transition-colors group shrink-0 cursor-pointer"
                                 >
                                     Request Investor Deck <ArrowRight size={12} className="group-hover:translate-x-1 transition-transform" />

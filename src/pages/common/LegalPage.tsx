@@ -62,11 +62,11 @@ const pages: Record<string, PageData> = {
             { title: "3. Legal Basis for Processing", body: "Under the Kenya Data Protection Act, 2019, our processing is lawful based on: (a) Performance of a Contract; (b) Legal Obligations (KRA tax compliance); (c) Legitimate Security Interests; (d) User Consent." },
             { title: "4. Third-Party Data Sharing", body: "We NEVER sell your personal data. Data is shared exclusively with: (a) Selected Merchants (to prepare your meal); (b) Delivery Riders (active delivery coordinates); (c) Payment Gateway Partners (Safaricom M-Pesa); (d) Law enforcement upon valid legal order." },
             { title: "5. Data Storage & Localization", body: "Muncheez complies with statutory data residency regulations. Your data is stored securely using enterprise encryption standards (TLS 1.3, AES-256) with restricted authorization protocols." },
-            { title: "6. User Rights (ODPC Rights)", body: "Under the Data Protection Act, you possess the right to: (a) Access your personal record; (b) Request correction of inaccuracies; (c) Request data erasure ('Right to be Forgotten'); (d) Restrict or object to processing. Contact privacy@muncheez.com to submit requests." },
+            { title: "6. User Rights (ODPC Rights)", body: "Under the Data Protection Act, you possess the right to: (a) Access your personal record; (b) Request correction of inaccuracies; (c) Request data erasure ('Right to be Forgotten'); (d) Restrict or object to processing. Contact company@muncheez.co.ke to submit requests." },
             { title: "7. Data Retention Schedule", body: "Financial transaction records are maintained for 7 years to meet Kenyan statutory tax requirements. Non-essential usage telemetry is purged after 12 months." },
             { title: "8. Protection of Minors", body: "Muncheez services are restricted to individuals aged 18 and above. We do not knowingly harvest data from minors." },
             { title: "9. Updates to Policy", body: "Any modifications to this Privacy Policy will be published on this page with an updated timestamp." },
-            { title: "10. Data Protection Officer Contact", body: "Direct all inquiries regarding data protection to dpo@muncheez.com or our headquarters in Westlands, Nairobi." }
+            { title: "10. Data Protection Officer Contact", body: "Direct all inquiries regarding data protection to company@muncheez.co.ke or our headquarters in Westlands, Nairobi." }
         ]
     },
 
@@ -90,8 +90,8 @@ const pages: Record<string, PageData> = {
         subtitle: 'Direct Line to Nairobi HQ',
         content: "Have a question, feedback, or enterprise partnership inquiry? Our team in Westlands is always standing by.",
         contact: [
-            { type: "Customer Support Email", value: "hello@muncheez.com", subtext: "Average response within 2 hours" },
-            { type: "Support Hotline", value: "+254 700 000 000", subtext: "Available 24/7 for active orders" },
+            { type: "Customer Support Email", value: "contact@muncheez.co.ke", subtext: "Average response within 2 hours" },
+            { type: "Support Hotline", value: "+254 186 122 424", subtext: "Available 24/7 for active orders" },
             { type: "Nairobi Headquarters", value: "Westlands, Nairobi, Kenya", subtext: "Muncheez Technologies Ltd." }
         ]
     },

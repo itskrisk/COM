@@ -343,7 +343,7 @@ export default function MerchantOnboarding() {
                             {loading ? 'Checking Status...' : 'Check Approval Status'}
                         </button>
                         <a
-                            href="https://wa.me/254700000000"
+                            href="https://wa.me/254186122424"
                             target="_blank"
                             rel="noreferrer"
                             className="w-full sm:w-auto px-5 sm:px-6 py-3.5 sm:py-4 border border-neutral-300 hover:border-black text-xs font-mono uppercase tracking-widest text-black transition-colors text-center min-h-[48px] flex items-center justify-center"
