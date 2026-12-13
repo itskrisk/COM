@@ -1,6 +1,7 @@
 import { Outlet, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { LogOut, AlertTriangle } from 'lucide-react';
+import CustomerPWAShell from '../components/pwa/CustomerPWAShell';
 
 const PORTAL_LINKS: Record<string, { label: string; path: string }> = {
     merchant: { label: 'Partner Portal', path: '/merchant/login' },
@@ -38,5 +39,10 @@ export default function CustomerLayout() {
     };
 
     // Always render — allow seamless storefront browsing without role-blocking popups
-    return <Outlet />;
+    return (
+        <>
+            <Outlet />
+            <CustomerPWAShell />
+        </>
+    );
 }

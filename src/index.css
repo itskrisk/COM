@@ -100,3 +100,17 @@
 .scrollbar-thin::-webkit-scrollbar { width: 5px; }
 .scrollbar-thin::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.12); border-radius: 20px; }
 .scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
+
+
+/* Native Standalone PWA Feel */
+@media (display-mode: standalone) {
+  html, body {
+    overscroll-behavior-y: contain;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button, a, nav {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+}

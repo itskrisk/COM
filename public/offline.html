@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#000000" />
+    <title>Offline | Muncheez</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        min-height: 100vh;
+        background: #000000;
+        color: #ffffff;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+      }
+      .wrap {
+        max-width: 420px;
+        width: 100%;
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        padding: 2.5rem 0;
+      }
+      .brand {
+        font-size: 1.5rem;
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        margin-bottom: 2rem;
+      }
+      .brand span { color: #D4AF37; }
+      .eyebrow {
+        font-size: 0.65rem;
+        letter-spacing: 0.35em;
+        text-transform: uppercase;
+        color: #D4AF37;
+        margin-bottom: 0.75rem;
+      }
+      h1 {
+        font-size: 2rem;
+        font-weight: 300;
+        letter-spacing: -0.03em;
+        line-height: 1.1;
+        margin-bottom: 1rem;
+      }
+      p {
+        font-size: 0.9rem;
+        line-height: 1.6;
+        color: rgba(255, 255, 255, 0.7);
+        margin-bottom: 2rem;
+      }
+      button {
+        background: transparent;
+        border: none;
+        border-bottom: 1px solid #D4AF37;
+        color: #ffffff;
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.25em;
+        text-transform: uppercase;
+        padding: 0.5rem 0;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="brand">Muncheez<span>.</span></div>
+      <div class="eyebrow">Connection Lost</div>
+      <h1>You are currently offline.</h1>
+      <p>Check your mobile data or Wi-Fi connection to continue browsing Nairobi stores and tracking your delivery.</p>
+      <button onclick="window.location.reload()">Retry Connection &rarr;</button>
+    </div>
+  </body>
+</html>

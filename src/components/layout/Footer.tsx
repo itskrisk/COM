@@ -4,8 +4,10 @@ import { Link } from 'react-router-dom';
 import appStoreIcon from "../../assets/app-store-icon.png";
 import googlePlayIcon from "../../assets/google-play-icon.png";
 import CookieModal from '../ui/shared/CookieModal';
+import { usePWAInstall } from '../../hooks/usePWAInstall';
 
 export default function Footer() {
+    const { isStandalone } = usePWAInstall();
     const [isCookieModalOpen, setIsCookieModalOpen] = useState(false);
     const [newsletterEmail, setNewsletterEmail] = useState('');
     const [newsletterSubscribed, setNewsletterSubscribed] = useState(false);
@@ -132,8 +134,10 @@ export default function Footer() {
                                 { name: 'The Team', href: '/company/team' },
                                 { name: 'Careers', href: '/company/careers' },
                                 { name: 'Join the Waitlist', href: '/waitlist' },
-                                { name: 'Partner with Muncheez', href: '/merchant/signup' },
-                                { name: 'Ride With Muncheez', href: '/rider/signup' },
+                                ...(!isStandalone ? [
+                                    { name: 'Partner with Muncheez', href: '/merchant/signup' },
+                                    { name: 'Ride With Muncheez', href: '/rider/signup' },
+                                ] : []),
                             ].map((item) => (
                                 <li key={item.name}>
                                     <Link

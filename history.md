@@ -6033,3 +6033,31 @@ Centralized, legally robust, and server-verifiable Terms & Conditions acceptance
 - `company@muncheez.co.ke`: Corporate, Investor Relations, Legal/DPO (`Corporate.tsx`, `CorporateInfo.tsx`, `InvestorRelations.tsx`, `LegalPage.tsx`, `Newsroom.tsx`, `investorpitchdeck.tex`).
 - `contact@muncheez.co.ke`: Support, Concierge, Merchant & Rider Onboarding/Approvals (`LegalPage.tsx`, `VerificationOverlay.tsx`, `PendingApproval.tsx`, `Rejected.tsx`, `Suspended.tsx`, `Newsroom.tsx`, `leavebehindsheetsample.tex`, `merchantonboardingletter.tex`, `rideronboardingletter.tex`).
 - `info@muncheez.co.ke`: Press, Media Kit, General Info & Events (`Footer.tsx`, `CorporateInfo.tsx`, `MediaKit.tsx`, `Newsroom.tsx`, `PressReleases.tsx`, `posteventthankyou.tex`, `pressreleasesample.tex`, `rsvpconfirmationemail.tex`).
+
+
+---
+
+## Task: Iconic Customer-Only PWA Setup & Native App Feel
+- **Date**: 2026-12-13
+- **Goal**: Build a production-grade, native-feeling PWA tailored exclusively for Muncheez Customers (never rendered for Rider, Merchant, or Admin portals).
+
+### Key Changes
+1. **Customer Web Manifest (`public/site.webmanifest`) & iOS/Android Meta (`index.html`)**:
+   - Configured `start_url: "/stores?source=pwa"` so installed home-screen launches open straight into the live Customer storefront, with `display: "standalone"`, `orientation: "portrait"`, separated `any` / `maskable` icons, and 3 Android/Desktop app shortcuts (`Browse Stores`, `Market & Groceries`, `Checkout`).
+   - Added `apple-mobile-web-app-capable`, `black-translucent` status bar, `apple-mobile-web-app-title`, and `mobile-web-app-capable` in `index.html`.
+2. **Service Worker & Offline Experience (`public/sw.js`, `public/offline.html`, `src/main.tsx`)**:
+   - Registered `/sw.js` in production with cache-first static asset handling, strict network-only passthrough for Supabase/auth/M-Pesa endpoints, and an unboxed Muncheez editorial `/offline.html` fallback for offline navigation.
+3. **Customer-Only Install & Offline Shell (`src/hooks/usePWAInstall.ts`, `src/components/pwa/CustomerPWAShell.tsx`, `src/layouts/CustomerLayout.tsx`)**:
+   - Mounted `<CustomerPWAShell />` inside `CustomerLayout` so install prompts and offline bars appear exclusively on customer routes (and hide during `/checkout` and `/order/*`).
+   - Supports one-tap native `beforeinstallprompt` on Android/Chrome and inline 2-step Share → Add to Home Screen instructions on iOS Safari, with 7-day dismissal memory.
+4. **Standalone Native Polish (`src/index.css`)**:
+   - Added `@media (display-mode: standalone)` rules for `overscroll-behavior-y: contain`, `-webkit-tap-highlight-color: transparent`, and non-selectable UI controls.
+
+### Update (2026-12-13 — Customer Auth Prompt, App-Grade Caching & Standalone Home Cleanup):
+- Upgraded `public/sw.js` (`v2`) with network-first + cached app-shell fallback for navigations, stale-while-revalidate caching (60-image LRU cap) for local and Supabase public storefront images, and cache-first for Vite `/assets/` bundles.
+- Updated `src/components/pwa/CustomerPWAShell.tsx` so unauthenticated users inside the installed Customer PWA immediately see an unboxed **Sign In / Sign Up** bar (with guest browse dismiss).
+- Updated `src/pages/customer/Home.tsx` and `src/components/layout/Footer.tsx` to preserve 100% of the web homepage while automatically hiding Merchant/Rider sections (`Join the Collective`, `Own the Streets`, `Partner with Muncheez`, `Ride With Muncheez`) when running inside the installed Customer PWA (`isStandalone`).
+
+### Update (2026-12-13 — PWA-Only Launch Welcome Screen):
+- Created `src/components/pwa/PWAWelcomeScreen.tsx` and mounted it inside `src/components/pwa/CustomerPWAShell.tsx`.
+- Plays once per standalone PWA launch (`sessionStorage`): drops `M u n c h e e z .` wide-spaced onto a flat `#000000` canvas, smoothly squeezes the letters together into the tight `Muncheez.` wordmark with the `#4A90E2` blue dot, and fades cleanly into the storefront.

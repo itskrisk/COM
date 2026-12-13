@@ -9,8 +9,10 @@ import AppDownload from "../../components/marketing/AppDownload";
 import PartnerTicker from "../../components/marketing/PartnerTicker";
 import Footer from "../../components/layout/Footer";
 import PageSEO from "../../components/SEO";
+import { usePWAInstall } from "../../hooks/usePWAInstall";
 
 export default function Home() {
+    const { isStandalone } = usePWAInstall();
     return (
         <main>
             <PageSEO
@@ -30,7 +32,8 @@ export default function Home() {
 
             <Testimonials />
 
-            {/* Quiet Luxury Partner/Rider Section - GREEN (ZONE 3) UNBOXED */}
+            {/* Quiet Luxury Partner/Rider Section - Hidden inside Customer PWA */}
+            {!isStandalone && (
             <section className="relative py-0 bg-[#00A082] text-white">
                 {/* Top Curve: Gold to Green */}
                 <div className="absolute top-[-1px] left-0 w-full leading-[0] z-10 rotate-180">
@@ -92,6 +95,7 @@ export default function Home() {
 
                 </div>
             </section>
+            )}
 
             <AppDownload />
 
