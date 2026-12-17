@@ -7,7 +7,8 @@ import CookieModal from '../ui/shared/CookieModal';
 import { usePWAInstall } from '../../hooks/usePWAInstall';
 
 export default function Footer() {
-    const { isStandalone } = usePWAInstall();
+    const { isStandalone, isMobileDevice } = usePWAInstall();
+    const isMobilePWA = isStandalone && isMobileDevice;
     const [isCookieModalOpen, setIsCookieModalOpen] = useState(false);
     const [newsletterEmail, setNewsletterEmail] = useState('');
     const [newsletterSubscribed, setNewsletterSubscribed] = useState(false);
@@ -134,7 +135,7 @@ export default function Footer() {
                                 { name: 'The Team', href: '/company/team' },
                                 { name: 'Careers', href: '/company/careers' },
                                 { name: 'Join the Waitlist', href: '/waitlist' },
-                                ...(!isStandalone ? [
+                                ...(!isMobilePWA ? [
                                     { name: 'Partner with Muncheez', href: '/merchant/signup' },
                                     { name: 'Ride With Muncheez', href: '/rider/signup' },
                                 ] : []),

@@ -6065,3 +6065,15 @@ Centralized, legally robust, and server-verifiable Terms & Conditions acceptance
 ### Update (2026-12-13 — White PWA Welcome Screen & White Launch Canvas):
 - Updated `src/components/pwa/PWAWelcomeScreen.tsx` to render on a pure `#FFFFFF` white background with `#000000` black `Muncheez` text and `#4A90E2` blue dot.
 - Updated `public/site.webmanifest` (`background_color` & `theme_color` set to `#ffffff`) and `index.html` (`apple-mobile-web-app-status-bar-style: default` + `@media (display-mode: standalone)` white canvas) to eliminate dark flash before React mounts.
+
+
+---
+
+## Task: Scope Customer PWA UI & Install Prompt to Mobile/Tablet Only
+- **Date**: 2026-12-17
+- **Goal**: Prevent the PWA install prompt, splash screen, and standalone Home/Footer overrides from activating on desktop browsers while keeping service-worker asset caching active.
+
+### Key Changes
+- Added `detectMobileOrTablet()` / `isMobileDevice` in `src/hooks/usePWAInstall.ts`.
+- Gated `showInstallStrip`, `showCustomerAuthPrompt`, and `<PWAWelcomeScreen />` in `src/components/pwa/CustomerPWAShell.tsx` to mobile/tablet devices only (`isMobileDevice` / `isMobilePWA`).
+- Updated `src/pages/customer/Home.tsx` and `src/components/layout/Footer.tsx` to check `isStandalone && isMobileDevice` before hiding Merchant/Rider sections.

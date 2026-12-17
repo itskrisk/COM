@@ -25,6 +25,15 @@ function detectIOSSafari(): boolean {
     return isIOS && isSafari;
 }
 
+function detectMobileOrTablet(): boolean {
+    if (typeof window === 'undefined') return false;
+    const ua = window.navigator.userAgent;
+    const hasTouch = (navigator.maxTouchPoints > 0) || ('ontouchstart' in window);
+    const isMobileUA = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(ua) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    return isMobileUA || (hasTouch && window.innerWidth < 1024);
+}
+
 export function usePWAInstall() {
     const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
     const [isStandalone, setIsStandalone] = useState<boolean>(detectStandalone);
@@ -40,6 +49,7 @@ export function usePWAInstall() {
     });
 
     const isIOSSafari = detectIOSSafari();
+    const isMobileDevice = detectMobileOrTablet();
 
     useEffect(() => {
         const handleBeforeInstall = (e: Event) => {
@@ -97,6 +107,7 @@ export function usePWAInstall() {
     return {
         canInstallPrompt: Boolean(deferredPrompt),
         isIOSSafari,
+        isMobileDevice,
         isStandalone,
         isOnline,
         isDismissed,

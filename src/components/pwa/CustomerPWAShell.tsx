@@ -20,6 +20,7 @@ export default function CustomerPWAShell() {
     const {
         canInstallPrompt,
         isIOSSafari,
+        isMobileDevice,
         isStandalone,
         isOnline,
         isDismissed,
@@ -38,14 +39,17 @@ export default function CustomerPWAShell() {
         location.pathname.startsWith('/signup') ||
         location.pathname.startsWith('/auth/');
 
+    const isMobilePWA = isStandalone && isMobileDevice;
+
     const showInstallStrip =
+        isMobileDevice &&
         !isStandalone &&
         !isDismissed &&
         !isTransactionalRoute &&
         (canInstallPrompt || isIOSSafari);
 
     const showCustomerAuthPrompt =
-        isStandalone &&
+        isMobilePWA &&
         !authLoading &&
         !user &&
         !authPromptDismissed &&
@@ -54,8 +58,8 @@ export default function CustomerPWAShell() {
 
     return (
         <>
-            {/* PWA-Only Launch Welcome Animation */}
-            <PWAWelcomeScreen isStandalone={isStandalone} />
+            {/* PWA-Only Launch Welcome Animation (Mobile/Tablet Standalone Only) */}
+            <PWAWelcomeScreen isStandalone={isMobilePWA} />
 
             {/* Offline Status Hairline Bar */}
             <AnimatePresence>
