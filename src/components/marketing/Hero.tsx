@@ -1,13 +1,13 @@
 import { ArrowRight, Search } from 'lucide-react';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { motion, useScroll, useTransform, type MotionValue } from 'framer-motion';
 import LocationModal from './LocationModal';
-import theKitchenImg from '../../assets/images/THEKITCHEN.jpg';
-import streetKingsImg from '../../assets/images/streetkings.jpg';
-import kulaFitiImg from '../../assets/images/kulafiti.jpg';
-import bakesAndBloomsImg from '../../assets/images/bakesandblooms.jpg';
-import theMarketImg from '../../assets/images/themarket.jpg';
+import burgerImg from '../../assets/images/heroimg/burger.png';
+import chickenImg from '../../assets/images/heroimg/chickenithink.png';
+import groceryBagImg from '../../assets/images/heroimg/grocerybag.png';
+import mojitoImg from '../../assets/images/heroimg/mojitolikeimg.png';
+import wrapImg from '../../assets/images/heroimg/wrap.png';
 
 const BottomCurve = ({ fill }: { fill: string }) => (
     <div className="absolute bottom-[-1px] left-0 w-full leading-[0] z-20 pointer-events-none">
@@ -17,72 +17,124 @@ const BottomCurve = ({ fill }: { fill: string }) => (
     </div>
 );
 
-interface CircleConfig {
+interface FloatingCutout {
     src: string;
     alt: string;
     className: string;
     delay: number;
-    kenDuration: number;
-    panX: [number, number, number];
-    panY: [number, number, number];
+    tilt: number;
+    scrollX: number;
+    scrollY: number;
+    scrollRotate: number;
 }
 
-// 5 locked irregular circles with internal Ken Burns photography drift
-const irregularCircles: CircleConfig[] = [
+// 5 background-free cutouts with scroll-driven exploded parallax vectors
+const cutouts: FloatingCutout[] = [
     {
-        src: theKitchenImg,
-        alt: 'Muncheez Kitchens',
-        className: 'top-[18%] left-[12%] w-[44%] h-[44%] z-10',
+        src: burgerImg,
+        alt: 'Signature burger',
+        className: 'top-[14%] left-[4%] w-[48%] h-[48%] z-20',
         delay: 0.05,
-        kenDuration: 12,
-        panX: [-4, 4, -4],
-        panY: [2, -4, 2],
+        tilt: -4,
+        scrollX: -48,
+        scrollY: -75,
+        scrollRotate: -10,
     },
     {
-        src: streetKingsImg,
-        alt: 'Street food',
-        className: 'top-[4%] right-[14%] w-[30%] h-[30%] z-20',
+        src: mojitoImg,
+        alt: 'Chilled mojito',
+        className: 'top-[0%] right-[10%] w-[34%] h-[34%] z-10',
         delay: 0.12,
-        kenDuration: 10,
-        panX: [3, -3, 3],
-        panY: [-3, 3, -3],
+        tilt: 5,
+        scrollX: 42,
+        scrollY: -95,
+        scrollRotate: 12,
     },
     {
-        src: kulaFitiImg,
-        alt: 'Fresh bowls',
-        className: 'top-[42%] right-[4%] w-[26%] h-[26%] z-10',
+        src: wrapImg,
+        alt: 'Fresh wrap',
+        className: 'top-[40%] right-[0%] w-[32%] h-[32%] z-20',
         delay: 0.18,
-        kenDuration: 13,
-        panX: [-3, 3, -3],
-        panY: [-2, 4, -2],
+        tilt: -5,
+        scrollX: 64,
+        scrollY: -25,
+        scrollRotate: -14,
     },
     {
-        src: bakesAndBloomsImg,
-        alt: 'Artisan bakery',
-        className: 'bottom-[8%] left-[6%] w-[24%] h-[24%] z-20',
+        src: chickenImg,
+        alt: 'Crispy chicken',
+        className: 'bottom-[6%] left-[0%] w-[30%] h-[30%] z-10',
         delay: 0.24,
-        kenDuration: 11,
-        panX: [4, -2, 4],
-        panY: [3, -3, 3],
+        tilt: 4,
+        scrollX: -56,
+        scrollY: 35,
+        scrollRotate: 10,
     },
     {
-        src: theMarketImg,
-        alt: 'Fresh produce',
-        className: 'bottom-[4%] left-[40%] w-[34%] h-[34%] z-20',
+        src: groceryBagImg,
+        alt: 'Fresh grocery bag',
+        className: 'bottom-[0%] left-[34%] w-[40%] h-[40%] z-30',
         delay: 0.3,
-        kenDuration: 14,
-        panX: [-3, 4, -3],
-        panY: [4, -2, 4],
+        tilt: -3,
+        scrollX: 24,
+        scrollY: 55,
+        scrollRotate: 8,
     },
 ];
 
+function ExplodedCutout({
+    item,
+    scrollYProgress,
+}: {
+    item: FloatingCutout;
+    scrollYProgress: MotionValue<number>;
+}) {
+    const x = useTransform(scrollYProgress, [0, 1], [0, item.scrollX]);
+    const y = useTransform(scrollYProgress, [0, 1], [0, item.scrollY]);
+    const rotate = useTransform(scrollYProgress, [0, 1], [0, item.scrollRotate]);
+
+    return (
+        <motion.img
+            src={item.src}
+            alt={item.alt}
+            style={{ x, y, rotate }}
+            initial={{ opacity: 0, scale: 0.78, y: 22 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{
+                type: 'spring',
+                stiffness: 220,
+                damping: 18,
+                delay: item.delay,
+            }}
+            whileHover={{
+                scale: 1.15,
+                y: -14,
+                rotate: item.tilt,
+                zIndex: 50,
+                transition: { type: 'spring', stiffness: 320, damping: 18 },
+            }}
+            className={`absolute ${item.className} object-contain select-none drop-shadow-[0_24px_28px_rgba(0,0,0,0.45)] hover:drop-shadow-[0_36px_38px_rgba(0,0,0,0.62)] transition-[filter] duration-300`}
+            loading="eager"
+        />
+    );
+}
+
 export default function Hero() {
     const navigate = useNavigate();
+    const sectionRef = useRef<HTMLElement>(null);
     const [isLocationModalOpen, setIsLocationModalOpen] = useState(false);
+
+    const { scrollYProgress } = useScroll({
+        target: sectionRef,
+        offset: ['start start', 'end start'],
+    });
 
     return (
         <>
-            <section className="relative min-h-[100svh] lg:min-h-screen supports-[height:100dvh]:min-h-[100dvh] flex items-center bg-[#00A082] text-white overflow-hidden pt-24 pb-20 sm:pt-28 sm:pb-24 lg:pt-32 lg:pb-36 px-5 sm:px-8 md:px-12 lg:px-20">
+            <section
+                ref={sectionRef}
+                className="relative min-h-[100svh] lg:min-h-screen supports-[height:100dvh]:min-h-[100dvh] flex items-center bg-[#00A082] text-white overflow-hidden pt-24 pb-20 sm:pt-28 sm:pb-24 lg:pt-32 lg:pb-36 px-5 sm:px-8 md:px-12 lg:px-20"
+            >
                 {/* Subtle Signature Grain */}
                 <div className="absolute inset-0 z-[5] opacity-[0.04] pointer-events-none bg-[url('https://grainy-gradients.vercel.app/noise.svg')] bg-repeat mix-blend-overlay" />
 
@@ -104,45 +156,15 @@ export default function Hero() {
                             </h1>
                         </motion.div>
 
-                        {/* 2. Locked Irregular 5-Circle Display with Internal Ken Burns Pan & Hover Pop-Up */}
-                        <div className="order-2 lg:col-span-6 lg:col-start-7 lg:row-span-2 lg:row-start-1 flex justify-center items-center py-2 lg:py-0">
-                            <div className="relative w-[min(82vw,310px)] sm:w-[360px] md:w-[400px] lg:w-[460px] xl:w-[520px] aspect-square">
-                                {irregularCircles.map((item) => (
-                                    <motion.div
+                        {/* 2. Pure Background-Free Cutouts with Scroll-Driven Exploded Parallax */}
+                        <div className="order-2 lg:col-span-6 lg:col-start-7 lg:row-span-2 lg:row-start-1 flex justify-center items-center py-4 lg:py-0">
+                            <div className="relative w-[min(86vw,340px)] sm:w-[390px] md:w-[430px] lg:w-[490px] xl:w-[550px] aspect-square">
+                                {cutouts.map((item) => (
+                                    <ExplodedCutout
                                         key={item.alt}
-                                        initial={{ opacity: 0, scale: 0.9 }}
-                                        animate={{ opacity: 1, scale: 1 }}
-                                        transition={{
-                                            duration: 0.65,
-                                            delay: item.delay,
-                                            ease: [0.16, 1, 0.3, 1],
-                                        }}
-                                        whileHover={{
-                                            scale: 1.12,
-                                            y: -8,
-                                            zIndex: 40,
-                                            transition: { type: 'spring', stiffness: 320, damping: 20 },
-                                        }}
-                                        className={`absolute ${item.className} rounded-full overflow-hidden shadow-2xl ring-1 ring-white/25 hover:ring-2 hover:ring-[#D4AF37] transition-shadow duration-300 group`}
-                                    >
-                                        <motion.img
-                                            src={item.src}
-                                            alt={item.alt}
-                                            animate={{
-                                                scale: [1.06, 1.14, 1.06],
-                                                x: item.panX,
-                                                y: item.panY,
-                                            }}
-                                            transition={{
-                                                duration: item.kenDuration,
-                                                delay: item.delay,
-                                                repeat: Infinity,
-                                                ease: 'easeInOut',
-                                            }}
-                                            className="w-full h-full object-cover"
-                                            loading="eager"
-                                        />
-                                    </motion.div>
+                                        item={item}
+                                        scrollYProgress={scrollYProgress}
+                                    />
                                 ))}
                             </div>
                         </div>

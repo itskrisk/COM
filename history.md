@@ -6077,3 +6077,21 @@ Centralized, legally robust, and server-verifiable Terms & Conditions acceptance
 - Added `detectMobileOrTablet()` / `isMobileDevice` in `src/hooks/usePWAInstall.ts`.
 - Gated `showInstallStrip`, `showCustomerAuthPrompt`, and `<PWAWelcomeScreen />` in `src/components/pwa/CustomerPWAShell.tsx` to mobile/tablet devices only (`isMobileDevice` / `isMobilePWA`).
 - Updated `src/pages/customer/Home.tsx` and `src/components/layout/Footer.tsx` to check `isStandalone && isMobileDevice` before hiding Merchant/Rider sections.
+
+
+---
+
+## Task: Hero 3D Pop-Out Display Using Transparent `heroimg/` Cutouts
+- **Date**: 2026-12-17
+- **Goal**: Replace the 5 Hero JPEG photos with the new transparent-background PNG cutouts in `src/assets/images/heroimg/` (`burger.png`, `mojitolikeimg.png`, `wrap.png`, `chickenithink.png`, `grocerybag.png`) and give them a 3D pop-out-of-screen effect.
+
+### Key Changes
+- Swapped the 5 `Hero.tsx` images to the transparent PNGs from `src/assets/images/heroimg/`.
+- Removed `overflow-hidden` clipping on each circle so each transparent cutout (`scale-[1.24] -translate-y-[8%]`) breaks outside its circular backdrop disc (`bg-black/25` / `bg-[#D4AF37]/25` with `ring-1 ring-white/25`) with deep 3D `drop-shadow`.
+- Added staggered spring pop-in entrance (`scale: 0.72 -> 1`, `y: 20 -> 0`) and interactive 3D hover lift (`scale: 1.14`, `y: -14`, subtle tilt, `#D4AF37` gold ring, and deeper shadow).
+
+### Update (2026-12-17 — Remove Backing Circles for Pure Background-Free Cutouts):
+- Removed all circular backing discs and rings from `src/components/marketing/Hero.tsx` so the 5 transparent PNG cutouts (`burger.png`, `mojitolikeimg.png`, `wrap.png`, `chickenithink.png`, `grocerybag.png`) sit directly on the `#00A082` Green canvas with 3D `drop-shadow` depth, staggered spring entrance, and hover pop-out lift.
+
+### Update (2026-12-17 — Scroll-Driven Exploded Parallax on Hero Cutouts):
+- Added `useScroll` + `useTransform` scroll-driven 3D dispersion (`ExplodedCutout`) in `src/components/marketing/Hero.tsx` so the 5 transparent food cutouts rest cleanly at the top of the page and smoothly separate outward in 3D space with subtle rotation as the user scrolls down toward `Services`.
