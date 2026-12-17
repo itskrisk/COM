@@ -257,7 +257,6 @@ export default function Footer() {
                         >
                             Cookie Preferences
                         </button>
-                        <Link to="/admin/login" className="hover:text-white transition-colors">Admin Access</Link>
                     </div>
                 </div>
 

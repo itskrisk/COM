@@ -6095,3 +6095,20 @@ Centralized, legally robust, and server-verifiable Terms & Conditions acceptance
 
 ### Update (2026-12-17 — Scroll-Driven Exploded Parallax on Hero Cutouts):
 - Added `useScroll` + `useTransform` scroll-driven 3D dispersion (`ExplodedCutout`) in `src/components/marketing/Hero.tsx` so the 5 transparent food cutouts rest cleanly at the top of the page and smoothly separate outward in 3D space with subtle rotation as the user scrolls down toward `Services`.
+
+
+---
+
+## Task: Upgrade Cookie Modal & Banner UI with Muncheez Brand Styling
+- **Date**: 2026-12-17
+- **Goal**: Replace the generic plain-white cookie modal and banner in `CookieModal.tsx` and `CookieBanner.tsx` with a sleek, unboxed editorial Muncheez design.
+
+### Key Changes
+- Styled `CookieModal.tsx` and `CookieBanner.tsx` on a deep `#0B0B0D` editorial canvas with subtle grain, `#D4AF37` gold top hairline and `Cookie` icon, `#4A90E2` blue title punctuation, numbered categories (`01`–`04`), and `#00A082` green pill switches.
+- Kept zero rounded card boxes around content, clean hairline dividers, and matching unboxed action links/buttons.
+
+### Update (2026-12-17 — Crisp White + Muncheez Blue/Green Cookie UI):
+- Updated `CookieModal.tsx` and `CookieBanner.tsx` to a crisp `#FFFFFF` white editorial surface accented with Muncheez Blue (`#4A90E2` top rule, `Cookie` icon, title dot, and `Accept All` button) and Muncheez Green (`#00A082` active pill toggles and `Always On` status), with numbered categories (`01`–`04`) and zero black/gold styling.
+
+### Update (2026-12-17 — Remove Public Admin Access Link from Footer):
+- Removed `<Link to="/admin/login">` ("Admin Access") from the bottom bar of `src/components/layout/Footer.tsx` so the admin portal route is no longer publicly exposed in the footer.
