@@ -85,13 +85,48 @@ async function buildStoreEntries() {
             '&status=eq.APPROVED&is_active=eq.true&order=business_name.asc'
     );
 
+    const verticalEntries = [
+        {
+            loc: absolute('/stores?v=food'),
+            lastmod: gitLastmod('src/pages/customer/StoreListing.tsx') || GENERATED_AT,
+            changefreq: 'daily',
+            priority: '0.9',
+            images: [],
+            alternates: true,
+        },
+        {
+            loc: absolute('/stores?v=market'),
+            lastmod: gitLastmod('src/pages/customer/StoreListing.tsx') || GENERATED_AT,
+            changefreq: 'daily',
+            priority: '0.9',
+            images: [],
+            alternates: true,
+        },
+        {
+            loc: absolute('/stores?v=bakery'),
+            lastmod: gitLastmod('src/pages/customer/StoreListing.tsx') || GENERATED_AT,
+            changefreq: 'daily',
+            priority: '0.8',
+            images: [],
+            alternates: true,
+        },
+        {
+            loc: absolute('/stores?v=pharmacy'),
+            lastmod: gitLastmod('src/pages/customer/StoreListing.tsx') || GENERATED_AT,
+            changefreq: 'daily',
+            priority: '0.8',
+            images: [],
+            alternates: true,
+        },
+    ];
+
     if (!rows.length) {
         const cached = readCache();
         if (cached?.stores?.length) {
             console.log(`  · stores: using cached snapshot (${cached.stores.length})`);
-            return cached.stores;
+            return [...verticalEntries, ...cached.stores.filter((s) => !s.loc.includes('?v='))];
         }
-        return [];
+        return verticalEntries;
     }
 
     const entries = rows.map((m) => {
@@ -115,7 +150,7 @@ async function buildStoreEntries() {
     });
 
     writeCache({ stores: entries, generatedAt: GENERATED_AT });
-    return entries;
+    return [...verticalEntries, ...entries];
 }
 
 // ── Jobs ────────────────────────────────────────────────────────────────────
@@ -191,19 +226,15 @@ async function main() {
     console.log(`  ✓ sitemap-pages.xml   ${pageEntries.length} URLs`);
 
     writeFile('public/sitemap-stores.xml', renderUrlSet(storeEntries.map(renderUrlEntry)));
-    if (storeEntries.length) {
-        children.push(
-            renderIndexChild({
-                loc: `${SITE_URL}/sitemap-stores.xml`,
-                lastmod: GENERATED_AT,
-                changefreq: 'daily',
-                priority: '0.9',
-            })
-        );
-        console.log(`  ✓ sitemap-stores.xml  ${storeEntries.length} URLs`);
-    } else {
-        console.log('  · sitemap-stores.xml  0 live storefronts — written empty, omitted from index');
-    }
+    children.push(
+        renderIndexChild({
+            loc: `${SITE_URL}/sitemap-stores.xml`,
+            lastmod: GENERATED_AT,
+            changefreq: 'daily',
+            priority: '0.9',
+        })
+    );
+    console.log(`  ✓ sitemap-stores.xml  ${storeEntries.length} URLs`);
 
     writeFile('public/sitemap-jobs.xml', renderUrlSet(jobEntries.map(renderUrlEntry)));
     children.push(

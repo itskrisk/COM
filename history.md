@@ -6112,3 +6112,26 @@ Centralized, legally robust, and server-verifiable Terms & Conditions acceptance
 
 ### Update (2026-12-17 — Remove Public Admin Access Link from Footer):
 - Removed `<Link to="/admin/login">` ("Admin Access") from the bottom bar of `src/components/layout/Footer.tsx` so the admin portal route is no longer publicly exposed in the footer.
+
+
+---
+
+## Task: Zero-Flash SEO & Corporate Page Local Build
+- **Date**: 2026-12-26
+- **Goal**: Re-apply SEO fixes (per-route canonical/title/description, remove hidden `opacity:0` H1, `@muncheez_ke` social handles, `sitemap-stores.xml` in `sitemap.xml`) with `<div id="root"></div>` left clean so there is zero pre-hydration flash, alongside the updated `Corporate.tsx` (`Navi.` spotlight + static partner logos).
+
+### Verification
+- Running `npm run build` and `npm run sitemap:validate` locally without pushing.
+
+### Update (2026-12-26 — Rename Flagship Product Spotlight to `Muncheez.`):
+- Updated `src/pages/common/Corporate.tsx` to replace `Navi.` with `Muncheez.` (`muncheezSpecs`, `Launch Muncheez Storefront`).
+
+### Update (2026-12-26 — Replace Google Logo with Vuka Logo):
+- Downloaded `https://vuka.inkcoaching.co.ke/vukalogo.png` (`905x276`) to `src/assets/logos/vuka.png`.
+- Replaced `Google` with `Vuka` (`vukaLogo`) in the static partner showcase of `src/pages/common/Corporate.tsx`.
+
+### Update (2026-12-26 — Larger Clean Partner Logos Only):
+- Simplified the partner section in `src/pages/common/Corporate.tsx` to title `Partners` with large (`h-14 sm:h-16 md:h-20` / `h-12 sm:h-14 md:h-16`) static logos and no surrounding text labels.
+
+### Update (2026-12-26 — Point `Launch Muncheez Storefront` to `https://muncheez.co.ke`):
+- Updated the primary CTA link in `src/pages/common/Corporate.tsx` (`Launch Muncheez Storefront`) to `https://muncheez.co.ke`, paired with `Browse Stores` (`/stores`).

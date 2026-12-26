@@ -40,13 +40,15 @@ export default function PageSEO({ title, description, path, type = 'website' }: 
             el.content = content;
         };
 
+        setMeta('title', fullTitle);
         setMeta('description', description);
-        setMeta('og:title', title, true);
+        setMeta('og:title', fullTitle, true);
         setMeta('og:description', description, true);
         setMeta('og:type', type, true);
         setMeta('og:url', url, true);
         setMeta('twitter:card', 'summary_large_image');
-        setMeta('twitter:title', title);
+        setMeta('twitter:url', url);
+        setMeta('twitter:title', fullTitle);
         setMeta('twitter:description', description);
 
         let canonical = document.head.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
