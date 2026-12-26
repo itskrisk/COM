@@ -219,8 +219,6 @@ async function main() {
         renderIndexChild({
             loc: `${SITE_URL}/sitemap-pages.xml`,
             lastmod: GENERATED_AT,
-            changefreq: 'weekly',
-            priority: '1.0',
         })
     );
     console.log(`  ✓ sitemap-pages.xml   ${pageEntries.length} URLs`);
@@ -230,8 +228,6 @@ async function main() {
         renderIndexChild({
             loc: `${SITE_URL}/sitemap-stores.xml`,
             lastmod: GENERATED_AT,
-            changefreq: 'daily',
-            priority: '0.9',
         })
     );
     console.log(`  ✓ sitemap-stores.xml  ${storeEntries.length} URLs`);
@@ -241,8 +237,6 @@ async function main() {
         renderIndexChild({
             loc: `${SITE_URL}/sitemap-jobs.xml`,
             lastmod: GENERATED_AT,
-            changefreq: 'weekly',
-            priority: '0.8',
         })
     );
     console.log(`  ✓ sitemap-jobs.xml    ${jobEntries.length} URLs`);

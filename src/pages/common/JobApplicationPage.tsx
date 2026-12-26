@@ -138,7 +138,7 @@ export default function JobApplicationPage() {
     ];
 
     return (
-        <div className="min-h-screen bg-[#4A90E2] text-white font-sans selection:bg-white selection:text-[#4A90E2] flex flex-col justify-between overflow-x-hidden">
+        <div className="min-h-screen bg-[#00A082] text-white font-sans selection:bg-white selection:text-[#00A082] flex flex-col justify-between overflow-x-hidden">
             <div>
                 <Navbar />
                 <PageSEO

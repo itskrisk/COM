@@ -6135,3 +6135,44 @@ Centralized, legally robust, and server-verifiable Terms & Conditions acceptance
 
 ### Update (2026-12-26 — Point `Launch Muncheez Storefront` to `https://muncheez.co.ke`):
 - Updated the primary CTA link in `src/pages/common/Corporate.tsx` (`Launch Muncheez Storefront`) to `https://muncheez.co.ke`, paired with `Browse Stores` (`/stores`).
+
+
+---
+
+## Task: Change Careers Page Background to Muncheez Green (`#00A082`)
+- **Date**: 2026-12-26
+- **Goal**: Switch `src/pages/common/Careers.tsx` background and text selection color from `#4A90E2` (Blue) to `#00A082` (Green).
+
+---
+
+### Job Application Page Background Color Update (Muncheez Green)
+- **Prompt**: Update the background color of the Careers job application page (`/company/careers/apply/executive-assistant`, rendered by `src/pages/common/JobApplicationPage.tsx`) to green as well.
+- **Actions Taken**:
+  - Updated `src/pages/common/JobApplicationPage.tsx` root wrapper `div` from `bg-[#4A90E2]` and `selection:text-[#4A90E2]` to Muncheez Green (`bg-[#00A082]` and `selection:text-[#00A082]`), matching `src/pages/common/Careers.tsx`.
+  - Verified TypeScript compilation, Vite production bundle, and route prerendering via `npm run build`.
+- **Failures Encountered**: None.
+- **Final Working Solution**: Both `/company/careers` (`Careers.tsx`) and `/company/careers/apply/:slug` (`JobApplicationPage.tsx`) now use Muncheez Green (`#00A082`) for their page background and text selection highlight.
+
+---
+
+### Our Story Page Editorial Redesign (`/company/story`)
+- **Prompt**: Reorganize the word placement and editorial layout of `http://localhost:5173/company/story` (`src/pages/common/OurStory.tsx`) so the sections feel better structured and less repetitive.
+- **Actions Taken**:
+  - Redesigned Section 1 (`#4A90E2` Origin) from a cramped 5/7 split into a full-width editorial display header (`A City of Hidden Gems.`) with a two-column narrative spread and a bottom metadata/quote bar (`Coverage Area`, `Architecture`).
+  - Redesigned Section 2 (`#D4AF37` Who We Are) from a repeated 5/7 split into an asymmetric 7/5 header (`We Move Cities.`) followed by a three-column unboxed editorial breakdown (`01 • The Engine`, `02 • Beyond Food`, `03 • The Next Decade`).
+  - Redesigned Section 3 (`#00A082` Ecosystem) from a 3-column grid into a split header paired with three horizontal editorial ledger rows separated by `border-t`/`border-b` and `divide-y` dividers (strictly zero card padding or boxed containers).
+  - Aligned company naming to `Muncheez Technologies Limited` across the page for consistency with `/company/corporate`.
+  - Verified build and prerendering with `npm run build`.
+- **Failures Encountered**: None.
+- **Final Working Solution**: Each band on `/company/story` now has a distinct editorial rhythm while preserving the Blue -> Gold -> Green -> Blue palette, `<BottomCurve />` transitions, and unboxed typography rules.
+
+---
+
+### Our Story Scroll Fade Removal & Sitemap Index XML Fix
+- **Prompt**: Remove the scroll fade effect in the blue hero section of `/company/story` (`OurStory.tsx`), and fix the Google Search Console error (`Invalid XML tag: changefreq / priority` under `<sitemap>` in `sitemap.xml`).
+- **Actions Taken**:
+  - Removed `useScroll`, `useTransform`, `titleY`, and `titleOpacity` from `src/pages/common/OurStory.tsx` so Section 1 remains static and crisp while scrolling.
+  - Updated `renderIndexChild` in `scripts/sitemap-lib.mjs` and its call sites in `scripts/generate-sitemaps.mjs` to emit only `<loc>` and `<lastmod>` inside `<sitemapindex>` `<sitemap>` entries (per the Sitemaps XML schema, `<changefreq>` and `<priority>` are only valid on `<url>` entries in child sitemaps).
+  - Rebuilt `public/sitemap*.xml` and verified TypeScript, Vite bundle, and route prerendering via `npm run build`.
+- **Failures Encountered**: None.
+- **Final Working Solution**: `OurStory.tsx` Section 1 no longer fades on scroll, and `public/sitemap.xml` now conforms strictly to the `<sitemapindex>` schema for Google Search Console.

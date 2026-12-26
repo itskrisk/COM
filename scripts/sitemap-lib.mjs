@@ -156,11 +156,9 @@ export function renderSitemapIndex(children) {
     ].join('\n');
 }
 
-export function renderIndexChild({ loc, lastmod, changefreq, priority }) {
+export function renderIndexChild({ loc, lastmod }) {
     const lines = ['  <sitemap>', `    <loc>${xmlEscape(loc)}</loc>`];
     if (lastmod) lines.push(`    <lastmod>${xmlEscape(lastmod)}</lastmod>`);
-    if (changefreq) lines.push(`    <changefreq>${xmlEscape(changefreq)}</changefreq>`);
-    if (priority !== undefined && priority !== null) lines.push(`    <priority>${xmlEscape(priority)}</priority>`);
     lines.push('  </sitemap>');
     return lines.join('\n');
 }
